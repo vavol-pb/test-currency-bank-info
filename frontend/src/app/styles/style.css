@@ -1,0 +1,827 @@
+:root {
+  color: #111827;
+  background: #f4f6fa;
+  font-family:
+    Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+    sans-serif;
+  font-synthesis: none;
+  line-height: 1.5;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+#app {
+  min-height: 100vh;
+}
+
+.app-shell {
+  min-height: 100vh;
+}
+
+.sidebar {
+  background: #ffffff;
+}
+
+.brand {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  height: 72px;
+  padding: 0 20px;
+}
+
+.brand-mark {
+  display: grid;
+  width: 36px;
+  height: 36px;
+  place-items: center;
+  border-radius: 8px;
+  color: #ffffff;
+  background: #111827;
+  font-weight: 800;
+}
+
+.brand strong,
+.brand span {
+  display: block;
+}
+
+.brand span {
+  color: #6b7280;
+  font-size: 12px;
+}
+
+.avatar-trigger {
+  cursor: pointer;
+}
+
+.sidebar-brand {
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.sidebar-brand .brand-mark {
+  flex: 0 0 36px;
+}
+
+.brand-copy {
+  min-width: 0;
+  opacity: 1;
+  transition: opacity 160ms ease;
+}
+
+.sidebar-brand.collapsed {
+  justify-content: center;
+  gap: 0;
+  padding: 0 18px;
+}
+
+.sidebar-brand.collapsed .brand-copy {
+  width: 0;
+  opacity: 0;
+  overflow: hidden;
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  height: 72px;
+  padding: 0 28px;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(12px);
+}
+
+.topbar-title {
+  min-width: 0;
+  flex: 1;
+}
+
+.topbar h1 {
+  margin: 0;
+  font-size: 24px;
+  line-height: 1.2;
+}
+
+.content {
+  min-height: calc(100vh - 72px);
+  padding: 28px;
+  background: #f4f6fa;
+}
+
+.mobile-nav {
+  display: none;
+}
+
+.menu-toggle,
+.mobile-menu,
+.mobile-menu-backdrop {
+  display: none;
+}
+
+.mobile-menu {
+  position: fixed;
+  inset: 0 auto 0 0;
+  z-index: 40;
+  width: min(300px, 86vw);
+  background: #ffffff;
+  border-right: 1px solid #e5e7eb;
+  box-shadow: none;
+  transform: translateX(-100%);
+  transition: transform 180ms ease;
+  pointer-events: none;
+}
+
+.mobile-menu.open {
+  box-shadow: 20px 0 60px rgba(15, 23, 42, 0.18);
+  transform: translateX(0);
+  pointer-events: auto;
+}
+
+.mobile-menu-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 39;
+  background: rgba(15, 23, 42, 0.34);
+}
+
+.mobile-menu-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 72px;
+  padding-right: 14px;
+  border-bottom: 1px solid #eef2f7;
+}
+
+.mobile-menu-nav {
+  display: grid;
+  gap: 6px;
+  padding: 12px;
+}
+
+.mobile-menu-nav a {
+  display: grid;
+  min-height: 46px;
+  grid-template-columns: 22px minmax(0, 1fr);
+  align-items: center;
+  gap: 12px;
+  padding: 0 12px;
+  border-radius: 8px;
+  color: #475569;
+  font-weight: 700;
+}
+
+.mobile-menu-nav a.active {
+  color: #2563eb;
+  background: #eff6ff;
+}
+
+.auth-page {
+  display: grid;
+  min-height: 100vh;
+  place-items: center;
+  padding: 24px;
+  background:
+    linear-gradient(135deg, rgba(17, 24, 39, 0.92), rgba(37, 99, 235, 0.72)),
+    url("@/assets/hero.png") center / cover;
+}
+
+.auth-panel {
+  width: min(100%, 440px);
+  padding: 28px;
+  border: 1px solid rgba(255, 255, 255, 0.38);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.96);
+  box-shadow: 0 24px 70px rgba(15, 23, 42, 0.25);
+}
+
+.auth-brand {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  margin-bottom: 18px;
+}
+
+.auth-brand strong,
+.auth-brand span {
+  display: block;
+}
+
+.auth-brand strong {
+  font-size: 20px;
+}
+
+.auth-brand span {
+  color: #6b7280;
+  font-size: 13px;
+}
+
+.page-grid {
+  display: grid;
+  gap: 20px;
+}
+
+.page-grid > * {
+  min-width: 0;
+}
+
+.panel {
+  min-width: 0;
+  border-radius: 8px;
+  box-shadow: 0 14px 36px rgba(15, 23, 42, 0.06);
+}
+
+.panel > .n-card-header {
+  padding-bottom: 16px;
+}
+
+.panel > .n-card__content {
+  min-width: 0;
+}
+
+.toolbar {
+  width: 100%;
+}
+
+.toolbar-search {
+  width: min(100%, 420px);
+}
+
+.bank-list-toolbar {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px !important;
+  margin-bottom: 16px;
+}
+
+.bank-list-toolbar > .n-space-item {
+  min-width: 0;
+}
+
+.bank-list-toolbar .toolbar-search {
+  width: 100%;
+}
+
+.bank-search-button {
+  min-width: 96px;
+}
+
+.bank-list-table {
+  width: 100%;
+}
+
+.filters .n-form-item {
+  min-width: 180px;
+  margin-bottom: 0;
+}
+
+.filters .n-input,
+.filters .n-select,
+.filters .n-input-number {
+  width: 180px;
+}
+
+.details-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  padding-bottom: 16px;
+}
+
+.home-rate-filters {
+  margin-bottom: 18px;
+  overflow-x: auto;
+  padding-bottom: 2px;
+  flex-wrap: nowrap !important;
+}
+
+.home-rate-filters > .n-space-item {
+  flex: 0 0 auto;
+}
+
+.home-rate-filters .n-form-item,
+.home-rate-filters .n-select {
+  width: 260px;
+  min-width: 260px;
+}
+
+.home-filter-actions {
+  width: auto !important;
+  min-width: 0 !important;
+}
+
+.home-filter-actions .n-space {
+  min-height: 34px;
+}
+
+.home-rate-table {
+  width: 100%;
+}
+
+.home-bank-rate-table {
+  margin: 2px 0;
+}
+
+.details-grid {
+  grid-template-columns: 1fr;
+}
+
+.details-loader {
+  display: flex;
+  min-height: 220px;
+  align-items: center;
+  justify-content: center;
+}
+
+.section-panel {
+  overflow: hidden;
+}
+
+.bank-profile-list {
+  display: grid;
+  gap: 0;
+  margin: 0;
+  border: 1px solid #edf0f6;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.bank-profile-row {
+  display: grid;
+  grid-template-columns: minmax(140px, 0.32fr) minmax(0, 1fr);
+  border-bottom: 1px solid #edf0f6;
+}
+
+.bank-profile-row:last-child {
+  border-bottom: 0;
+}
+
+.bank-profile-row dt,
+.bank-profile-row dd {
+  min-width: 0;
+  margin: 0;
+  padding: 12px 14px;
+}
+
+.bank-profile-row dt {
+  color: #64748b;
+  background: #fbfcff;
+  font-weight: 700;
+}
+
+.bank-profile-row dd {
+  overflow-wrap: anywhere;
+}
+
+.bank-logo-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 92px;
+  margin-bottom: 16px;
+  border: 1px solid #edf0f6;
+  border-radius: 8px;
+  background: #fbfcff;
+}
+
+.bank-logo {
+  max-width: 180px;
+  max-height: 64px;
+  object-fit: contain;
+}
+
+.bank-list-logo {
+  display: block;
+  max-width: 88px;
+  max-height: 34px;
+  object-fit: contain;
+}
+
+.map-alert {
+  margin-top: 16px;
+}
+
+.map-empty {
+  margin-top: 18px;
+}
+
+.branch-map-shell {
+  margin-top: 16px;
+}
+
+.section-panel .branch-map-shell {
+  margin-bottom: 16px;
+}
+
+.branch-map {
+  position: relative;
+  min-height: 360px;
+  overflow: hidden;
+  border: 1px solid #dbe3ef;
+  border-radius: 8px;
+  background: #dbeafe;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+}
+
+.branch-map:active {
+  cursor: grabbing;
+}
+
+.branch-map-tiles {
+  position: absolute;
+  inset: 0;
+}
+
+.branch-map-tile {
+  position: absolute;
+  width: 256px;
+  height: 256px;
+  max-width: none;
+  pointer-events: none;
+}
+
+.branch-marker {
+  position: absolute;
+  z-index: 2;
+  display: grid;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 6px;
+  place-items: center;
+  border: 2px solid #ffffff;
+  border-radius: 999px;
+  color: #ffffff;
+  background: #2563eb;
+  box-shadow: 0 8px 18px rgba(15, 23, 42, 0.24);
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1;
+  transform: translate(-50%, -50%);
+  cursor: pointer;
+}
+
+.branch-marker.user-marker {
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  background: #ef4444;
+}
+
+.branch-marker.user-marker span {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: #ffffff;
+}
+
+.branch-map-controls {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  z-index: 3;
+  display: grid;
+  overflow: hidden;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  background: #ffffff;
+  box-shadow: 0 8px 18px rgba(15, 23, 42, 0.16);
+}
+
+.branch-map-controls button {
+  display: grid;
+  width: 34px;
+  height: 34px;
+  place-items: center;
+  border: 0;
+  border-bottom: 1px solid #e5e7eb;
+  background: #ffffff;
+  color: #111827;
+  cursor: pointer;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.branch-map-controls button:last-child {
+  border-bottom: 0;
+}
+
+.branch-map-controls button:hover {
+  background: #f8fafc;
+}
+
+.branch-map-attribution {
+  position: absolute;
+  right: 8px;
+  bottom: 6px;
+  z-index: 3;
+  padding: 2px 6px;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.86);
+  color: #334155;
+  font-size: 11px;
+}
+
+.branch-list-table {
+  width: 100%;
+}
+
+.branch-list-pagination {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 14px;
+}
+
+.chart-panel {
+  min-height: 388px;
+}
+
+.chart-controls {
+  flex-wrap: nowrap !important;
+}
+
+.period-select {
+  width: 128px;
+}
+
+.profile-settings-page {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.subscription-form {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(160px, 1fr));
+  align-items: end;
+  gap: 12px 16px;
+}
+
+.profile-form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(220px, 1fr));
+  align-items: start;
+  gap: 12px 16px;
+}
+
+.profile-form .n-form-item {
+  margin-bottom: 0;
+}
+
+.subscription-form .n-form-item {
+  margin-bottom: 0;
+}
+
+.subscription-number-input {
+  width: 100%;
+}
+
+.chart {
+  width: 100%;
+  height: 320px;
+}
+
+.wide {
+  grid-column: 1 / -1;
+}
+
+@media (max-width: 920px) {
+  .details-grid,
+  .branch-map-shell {
+    grid-template-columns: 1fr;
+  }
+
+  .content {
+    padding: 18px;
+  }
+}
+
+@media (max-width: 720px) {
+  .app-shell {
+    display: block;
+  }
+
+  .sidebar {
+    display: none;
+  }
+
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    height: 64px;
+    padding: 0 12px;
+  }
+
+  .topbar h1 {
+    font-size: 20px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .topbar .n-text {
+    display: none;
+  }
+
+  .menu-toggle {
+    display: inline-flex;
+    flex: 0 0 auto;
+  }
+
+  .content {
+    min-height: calc(100vh - 64px);
+    padding: 12px;
+  }
+
+  .mobile-menu,
+  .mobile-menu-backdrop {
+    display: block;
+  }
+
+  .page-grid {
+    gap: 12px;
+  }
+
+  .panel {
+    box-shadow: 0 8px 22px rgba(15, 23, 42, 0.06);
+  }
+
+  .panel > .n-card-header {
+    padding: 14px 14px 12px;
+  }
+
+  .panel > .n-card__content,
+  .panel > .n-card__action {
+    padding: 14px;
+  }
+
+  .toolbar {
+    display: grid !important;
+    gap: 10px;
+  }
+
+  .bank-list-toolbar {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .toolbar > .n-space-item,
+  .filters > .n-space-item {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .bank-list-toolbar > .n-space-item {
+    width: auto;
+  }
+
+  .bank-list-toolbar > .n-space-item:first-child {
+    width: 100%;
+  }
+
+  .filters .n-form-item,
+  .profile-form,
+  .subscription-form,
+  .filters .n-input,
+  .filters .n-select,
+  .filters .n-input-number,
+  .toolbar-search {
+    width: 100%;
+    min-width: 100%;
+  }
+
+  .subscription-form {
+    grid-template-columns: 1fr;
+  }
+
+  .profile-form {
+    grid-template-columns: 1fr;
+  }
+
+  .home-rate-filters .n-form-item,
+  .home-rate-filters .n-select {
+    width: 240px;
+    min-width: 240px;
+  }
+
+  .home-rate-filters .home-filter-actions {
+    width: auto !important;
+    min-width: 0 !important;
+  }
+
+  .filters {
+    display: grid !important;
+    width: 100%;
+    grid-template-columns: 1fr;
+    gap: 12px !important;
+  }
+
+  .filters > * {
+    flex: 1 1 100% !important;
+  }
+
+  .home-rate-filters {
+    display: flex !important;
+    width: 100%;
+    gap: 12px !important;
+  }
+
+  .home-rate-filters > .n-space-item {
+    width: auto;
+    min-width: auto;
+    flex: 0 0 auto !important;
+  }
+
+  .filters .n-button,
+  .toolbar .n-button {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .home-rate-filters .n-button {
+    width: auto;
+    min-width: 96px;
+  }
+
+  .bank-list-toolbar .n-button {
+    width: auto;
+  }
+
+  .details-grid {
+    gap: 12px;
+  }
+
+  .bank-profile-row {
+    grid-template-columns: 1fr;
+  }
+
+  .bank-profile-row dt {
+    padding-bottom: 4px;
+  }
+
+  .bank-profile-row dd {
+    padding-top: 4px;
+  }
+
+  .branch-map {
+    min-height: 300px;
+  }
+
+  .chart-panel {
+    min-height: 320px;
+  }
+
+  .chart {
+    height: 260px;
+  }
+
+  .auth-panel {
+    padding: 22px;
+  }
+}
+
+@media (max-width: 420px) {
+  .topbar {
+    gap: 10px;
+  }
+
+  .topbar h1 {
+    font-size: 18px;
+  }
+
+  .topbar .n-space {
+    gap: 6px !important;
+  }
+
+  .auth-page {
+    padding: 12px;
+  }
+
+  .auth-panel {
+    padding: 18px;
+  }
+
+  .branch-map {
+    min-height: 260px;
+  }
+}
